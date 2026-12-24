@@ -1,0 +1,6 @@
+{
+  "name": "KOMA CLIENT 1.8.9 — Forge Mod Package",
+  "description": "Real client-side Minecraft Forge 1.8.9 PvP & BedWars mod source package, Java inspector, and GitHub Actions .jar builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

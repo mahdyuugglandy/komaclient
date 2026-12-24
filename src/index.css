@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-koma-bg: #09070F;
+  --color-koma-surface: #100C19;
+  --color-koma-card: #171123;
+  --color-koma-card-hover: #1E162E;
+  --color-koma-primary: #9333EA;
+  --color-koma-electric: #A855F7;
+  --color-koma-soft: #C084FC;
+  --color-koma-deep: #581C87;
+  --color-koma-text: #F8F5FF;
+  --color-koma-muted: #9990AA;
+  --color-koma-border: rgba(168, 85, 247, 0.16);
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --koma-accent: #9333EA;
+  --koma-accent-glow: rgba(147, 51, 234, 0.35);
+  --koma-border: rgba(168, 85, 247, 0.16);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: #09070F;
+  color: #F8F5FF;
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.koma-glass {
+  background: rgba(23, 17, 35, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--koma-border);
+}
+
+.koma-card {
+  background: #171123;
+  border: 1px solid rgba(168, 85, 247, 0.14);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.koma-card:hover {
+  border-color: rgba(168, 85, 247, 0.34);
+  background: #1B142A;
+}
+
+.koma-btn-primary {
+  background: linear-gradient(135deg, #9333EA 0%, #A855F7 100%);
+  box-shadow: 0 8px 28px rgba(147, 51, 234, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.koma-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: 0 12px 34px rgba(168, 85, 247, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+.koma-btn-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Subtle custom dark purple scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(16, 12, 25, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle ambient particle drift */
+@keyframes komaFloat {
+  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
+  50% { transform: translateY(-18px) translateX(8px); opacity: 0.65; }
+}
+
+.koma-particle {
+  animation: komaFloat var(--p-dur, 9s) ease-in-out var(--p-delay, 0s) infinite;
+}
+
+input[type="range"].koma-slider {
+  accent-color: #A855F7;
+}

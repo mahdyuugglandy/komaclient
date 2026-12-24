@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "koma",
+    "name": "KOMA CLIENT",
+    "description": "Premium client-side PvP & BedWars HUD mod for Minecraft Java 1.8.9. ENTER A DIFFERENT WORLD.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "https://github.com/koma-client/KOMA-CLIENT",
+    "updateUrl": "",
+    "authorList": ["KOMA Team"],
+    "credits": "Built for Minecraft Forge 1.8.9 (11.15.1.2318)",
+    "logoFile": "assets/koma/textures/koma_logo.png",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
