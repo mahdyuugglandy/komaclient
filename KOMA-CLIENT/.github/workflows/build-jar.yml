@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
           fetch-depth: 0
 
@@ -64,10 +66,10 @@ jobs:
           echo "version=${NEXT}" >> "$GITHUB_OUTPUT"
           echo "tag=v${NEXT}" >> "$GITHUB_OUTPUT"
 
-      - name: Setup Java 8 (Temurin)
-        uses: actions/setup-java@v4
+      - name: Setup Java 8 (Azul Zulu)
+        uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
+          distribution: 'zulu'
           java-version: '8'
 
       - name: Setup Gradle 4.10.3 (ForgeGradle 2.1 compatible)

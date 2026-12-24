@@ -111,7 +111,7 @@ public class GuiKomaClickGui extends GuiScreen {
         }
 
         // Footer version in sidebar
-        RenderUtils.drawString("v" + KomaConstants.VERSION + " · MC 1.8.9", panelX + 12, panelY + panelH - 22, theme.muted, false);
+        RenderUtils.drawString("v" + KomaConstants.VERSION + " | MC 1.8.9", panelX + 12, panelY + panelH - 22, theme.muted, false);
         RenderUtils.drawString("Profile: " + client.getProfileManager().getActiveProfileName(), panelX + 12, panelY + panelH - 12, theme.accentLight, false);
 
         // Content Header
@@ -322,7 +322,7 @@ public class GuiKomaClickGui extends GuiScreen {
         RenderUtils.drawRoundedRect(x, y, w, 46, 6.0F, 0xEE171023);
         RenderUtils.drawRoundedOutline(x, y, w, 46, 6.0F, 1.0F, theme.border);
         RenderUtils.drawString("JVM Heap Memory: " + used + " MB / " + max + " MB", x + 12, y + 10, theme.text, true);
-        RenderUtils.drawString("Render Distance: " + mc.gameSettings.renderDistanceChunks + " chunks · Particles: " + mc.gameSettings.particleSetting, x + 12, y + 26, theme.muted, false);
+        RenderUtils.drawString("Render Distance: " + mc.gameSettings.renderDistanceChunks + " chunks | Particles: " + mc.gameSettings.particleSetting, x + 12, y + 26, theme.muted, false);
 
         String[] presets = new String[]{"LOW END", "BALANCED", "HIGH PERFORMANCE"};
         float py = y + 58;

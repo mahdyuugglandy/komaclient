@@ -49,7 +49,7 @@ public class KomaClient {
 
     @EventHandler
     public void onPreInit(FMLPreInitializationEvent event) {
-        LoggerUtils.info("Initializing " + KomaConstants.MOD_NAME + " v" + KomaConstants.VERSION + " — " + KomaConstants.TAGLINE);
+        LoggerUtils.info("Initializing " + KomaConstants.MOD_NAME + " v" + KomaConstants.VERSION + " - " + KomaConstants.TAGLINE);
         File configRoot = new File(event.getModConfigurationDirectory(), "koma");
         this.configManager = new ConfigManager(configRoot);
         this.themeManager = new ThemeManager();

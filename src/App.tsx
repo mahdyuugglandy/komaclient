@@ -401,6 +401,14 @@ export default function App() {
                   {copiedId === 'local' ? 'Copied' : 'Copy'}
                 </button>
               </div>
+              <a
+                href="/api/mod/download-bat"
+                download="BUILD-KOMA-1.8.9.bat"
+                className="mt-3 koma-btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold text-white whitespace-nowrap"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download BUILD-KOMA-1.8.9.bat (Auto JDK 8 + Gradle)
+              </a>
               <pre className="mt-4 p-4 rounded-lg bg-[#090610] border border-[#A855F7]/15 font-mono-tabular text-xs text-[#E9E2F5] overflow-x-auto">
                 {LOCAL_COMMANDS}
               </pre>

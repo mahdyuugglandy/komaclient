@@ -75,7 +75,7 @@ public class ConfigManager {
             }
             LoggerUtils.warn("Config file " + fileName + " is not a JSON object; loading defaults without deleting file.");
         } catch (Throwable t) {
-            LoggerUtils.error("Corrupt config file " + fileName + " — keeping original untouched and using defaults.", t);
+            LoggerUtils.error("Corrupt config file " + fileName + " - keeping original untouched and using defaults.", t);
         } finally {
             try {
                 if (reader != null) reader.close();

@@ -102,6 +102,16 @@ app.get('/api/mod/download-zip', async (_req, res) => {
   }
 });
 
+app.get('/api/mod/download-bat', async (_req, res) => {
+  const batFile = path.resolve(ROOT_DIR, 'public', 'BUILD-KOMA-1.8.9.bat');
+  try {
+    await fs.access(batFile);
+    res.download(batFile, 'BUILD-KOMA-1.8.9.bat');
+  } catch {
+    res.status(404).json({ error: 'BAT builder not found.' });
+  }
+});
+
 async function start(): Promise<void> {
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(ROOT_DIR, 'dist');

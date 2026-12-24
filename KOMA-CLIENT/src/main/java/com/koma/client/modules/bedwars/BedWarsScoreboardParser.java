@@ -98,7 +98,7 @@ public final class BedWarsScoreboardParser {
             for (int i = 0; i < defs.length; i++) {
                 if (line.startsWith(defs[i][1]) || line.toLowerCase().contains(defs[i][0].toLowerCase())) {
                     String status = "ACTIVE";
-                    if (line.contains("✗") || line.toLowerCase().contains("dead") || line.toLowerCase().contains("out")) {
+                    if (line.contains("\u2717") || line.toLowerCase().contains("dead") || line.toLowerCase().contains("out")) {
                         status = "ELIM";
                     } else if (line.matches(".*\\b[1-4]\\b.*")) {
                         status = "NO BED";

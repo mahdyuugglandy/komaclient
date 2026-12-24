@@ -29,9 +29,10 @@ tasks.withType(JavaCompile) {
 }
 
 minecraft {
-    version = "1.8.9-11.15.1.2318"
+    version = "1.8.9-11.15.1.2318-1.8.9"
     runDir = "run"
     mappings = "stable_22"
+    makeObfSourceJar = false
 }
 
 dependencies {
@@ -51,12 +52,13 @@ jar {
 }
 
 processResources {
+    def mcVer = project.hasProperty('minecraft_version') ? project.property('minecraft_version') : "1.8.9"
     inputs.property "version", project.version
-    inputs.property "mcversion", project.minecraft.version
+    inputs.property "mcversion", mcVer
 
     from(sourceSets.main.resources.srcDirs) {
         include 'mcmod.info'
-        expand 'version': project.version, 'mcversion': project.minecraft.version
+        expand 'version': project.version, 'mcversion': mcVer
     }
 
     from(sourceSets.main.resources.srcDirs) {
