@@ -71,12 +71,11 @@ jobs:
           echo "version=${NEXT}" >> "$GITHUB_OUTPUT"
           echo "tag=v${NEXT}" >> "$GITHUB_OUTPUT"
 
-      - name: Setup Java 8
+      - name: Setup Java 8 (Azul Zulu)
         uses: actions/setup-java@v5
         with:
-          distribution: zulu
+          distribution: 'zulu'
           java-version: '8'
-          cache: gradle
 
       - name: Setup Gradle 4.10.3 (ForgeGradle 2.1 compatible)
         uses: gradle/actions/setup-gradle@v4
